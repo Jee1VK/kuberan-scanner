@@ -11,7 +11,7 @@
   'use strict';
 
   var MANIFEST_URL = 'https://jee1vk.github.io/kuberan-scanner/ota-manifest.json';
-  var BUNDLED_VERSION = '1.3.8';
+  var BUNDLED_VERSION = '1.3.9';
   var AUTO_CHECK_INTERVAL_MS = 30 * 60 * 1000;
   var LAST_CHECK_KEY = 'kuberan_scanner_ota_last_check_ts';
 
