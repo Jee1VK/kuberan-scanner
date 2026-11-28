@@ -1,0 +1,15 @@
+{
+  "appId": "com.kuberansilks.scanner",
+  "appName": "Kuberan Scanner",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

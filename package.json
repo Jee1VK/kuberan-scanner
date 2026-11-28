@@ -4,8 +4,14 @@
   "description": "Kuberan Silks Warehouse & Showroom PWA Barcode Scanner",
   "private": true,
   "scripts": {
-    "build": "node build.js"
+    "build": "node build.js",
+    "cap:sync": "npx cap sync android"
   },
   "author": "Kuberan Silks",
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@capacitor/android": "^8.6.0",
+    "@capacitor/cli": "^8.6.0",
+    "@capacitor/core": "^8.6.0"
+  }
 }

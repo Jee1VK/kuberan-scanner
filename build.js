@@ -5,6 +5,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { execSync } = require('child_process');
 
 const ROOT_DIR = __dirname;
@@ -82,6 +83,9 @@ function run() {
     process.exit(1);
   }
 
+  // Build dist/ and OTA bundle (ota-bundle.zip + ota-manifest.json)
+  buildDistAndOta();
+
   console.log('\n🛡️ Build completed successfully!');
   console.log('✅ Applied Security Layers:');
   console.log('   - Domain Lock: Authorized for jee1vk.github.io, kuberansilks.com, localhost');
@@ -89,6 +93,62 @@ function run() {
   console.log('   - Self-Defending: Script self-destructs if pretty-printed or formatted');
   console.log('   - Control Flow Flattening: Logic converted into state machine switches');
   console.log('   - String Array Encryption: Base64 and chunk-splitting applied to strings');
+}
+
+function copyDirRecursive(src, dest) {
+  if (!fs.existsSync(dest)) fs.mkdirSync(dest, { recursive: true });
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    const s = path.join(src, entry.name);
+    const d = path.join(dest, entry.name);
+    if (entry.isDirectory()) copyDirRecursive(s, d);
+    else fs.copyFileSync(s, d);
+  }
+}
+
+function buildDistAndOta() {
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'package.json'), 'utf8'));
+  const version = pkg.version || '1.3.8';
+  const distDir = path.join(ROOT_DIR, 'dist');
+  if (fs.existsSync(distDir)) fs.rmSync(distDir, { recursive: true, force: true });
+  fs.mkdirSync(distDir, { recursive: true });
+
+  const webFiles = [
+    'index.html',
+    'style.css',
+    'scanner.js',
+    'app.js',
+    'ota-updater.js',
+    'manifest.json',
+    'sw.js'
+  ];
+  for (const f of webFiles) {
+    const src = path.join(ROOT_DIR, f);
+    if (fs.existsSync(src)) fs.copyFileSync(src, path.join(distDir, f));
+  }
+  const iconsSrc = path.join(ROOT_DIR, 'icons');
+  if (fs.existsSync(iconsSrc)) copyDirRecursive(iconsSrc, path.join(distDir, 'icons'));
+
+  const zipPath = path.join(ROOT_DIR, 'ota-bundle.zip');
+  if (fs.existsSync(zipPath)) fs.unlinkSync(zipPath);
+
+  // Create ZIP with forward-slash paths compatible with Android ZipInputStream
+  const psCmd = `powershell -NoProfile -Command "Compress-Archive -Path '${distDir}\\*' -DestinationPath '${zipPath}' -Force"`;
+  execSync(psCmd, { stdio: 'inherit' });
+
+  const zipBuf = fs.readFileSync(zipPath);
+  const sha256 = crypto.createHash('sha256').update(zipBuf).digest('hex');
+
+  const manifest = {
+    version,
+    minNativeVersion: '1.3.8',
+    buildTime: new Date().toISOString(),
+    bundleUrl: 'https://jee1vk.github.io/kuberan-scanner/ota-bundle.zip',
+    sha256,
+    sizeBytes: zipBuf.length,
+    notes: `Kuberan Scanner v${version} OTA live update`
+  };
+  fs.writeFileSync(path.join(ROOT_DIR, 'ota-manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+  console.log(`\n✓ OTA bundle created: ota-bundle.zip (${(zipBuf.length / 1024).toFixed(1)} KB, sha256=${sha256.slice(0, 12)}…)`);
 }
 
 run();

@@ -14,3 +14,13 @@ node_modules/
 
 # Source code protection (Safe on local NAS; prevents raw un-obfuscated source from leaking to public GitHub)
 src/
+
+# Capacitor / Android build artifacts & signing secrets
+dist/
+android/app/build/
+android/.gradle/
+android/build/
+android/local.properties
+android/keystore.properties
+*.jks
+*.keystore
