@@ -115,6 +115,7 @@ function buildDistAndOta() {
   const webFiles = [
     'index.html',
     'style.css',
+    'jszip.min.js',
     'scanner.js',
     'app.js',
     'ota-updater.js',

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#6B1D2F">
   <meta name="description" content="Kuberan Silks showroom and warehouse barcode &amp; catalog photography scanner">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,7 +12,7 @@
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="preload" href="icons/icon.svg" as="image" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=1.3.9">
+  <link rel="stylesheet" href="style.css?v=1.4.0">
   <title>Kuberan Scanner | Showroom &amp; Catalog Studio</title>
 </head>
 <body>
@@ -80,6 +80,12 @@
         <span id="bo-stats-badge" class="stats-badge stats-badge-gold">
           <span id="bo-count">0</span> scanned
         </span>
+        <button type="button" id="btn-bo-settings" class="btn btn-icon btn-small" title="Scanner Settings" aria-label="Scanner Settings">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+          </svg>
+        </button>
       </div>
     </header>
 
@@ -361,7 +367,7 @@
     <div id="photo-lightbox" class="lightbox-overlay" hidden>
       <div class="lightbox-header">
         <div class="lightbox-info">
-          <span id="lightbox-title" class="lightbox-title" title="Tap to edit barcode"></span>
+          <button type="button" id="lightbox-title" class="lightbox-title" title="Tap to edit barcode" aria-label="Edit barcode number"></button>
           <span id="lightbox-size" class="lightbox-size"></span>
         </div>
         <button type="button" id="btn-lightbox-close" class="btn btn-icon btn-small" aria-label="Close inspector">✕</button>
@@ -487,7 +493,7 @@
           <button type="button" id="btn-save-settings" class="btn btn-primary">Save &amp; Close</button>
         </div>
         <div class="settings-version-row">
-          <span id="app-version-display">Kuberan Scanner <strong>v1.3.9</strong></span>
+          <span id="app-version-display">Kuberan Scanner <strong>v1.4.0</strong></span>
           <button type="button" id="btn-force-update" class="btn-version-update" title="Check for latest version">
             <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="23 4 23 10 17 10"/>
@@ -567,6 +573,28 @@
       </div>
     </div>
 
+    <!-- ═══════════ EDIT BARCODE MODAL (Replaces native prompt()) ═══════════ -->
+    <div id="modal-edit-barcode-overlay" class="modal-overlay" hidden>
+      <div id="modal-edit-barcode" class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-barcode-title" aria-describedby="edit-barcode-desc">
+        <h3 id="edit-barcode-title">Edit Barcode</h3>
+        <p class="text-muted" id="edit-barcode-desc">Update the barcode number:</p>
+        <label for="input-edit-barcode" class="field-label">Barcode Number</label>
+        <input
+          type="text"
+          id="input-edit-barcode"
+          class="input"
+          placeholder="e.g. 8901234567890"
+          autocomplete="off"
+          inputmode="numeric"
+          aria-describedby="edit-barcode-desc"
+        >
+        <div class="modal-actions">
+          <button type="button" id="btn-edit-barcode-save" class="btn btn-primary">Save</button>
+          <button type="button" id="btn-edit-barcode-cancel" class="btn btn-secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+
     <!-- ═══════════ INSTALL BANNER ═══════════ -->
     <div id="install-banner" class="install-banner" hidden>
       <div class="install-content">
@@ -598,17 +626,13 @@
 
   </div>
 
-  <!-- External Libraries -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"
-          integrity="sha512-XMVd28F1oH/O71fzwBnV7HucLxVwtxf26XV8P4wPk26EDxuGZ91N8bsOttmnomcCD3CS5ZMRL50H0GgOHvegtg=="
-          crossorigin="anonymous"
-          referrerpolicy="no-referrer"
-          defer></script>
+  <!-- Local Bundled Libraries (Offline-First for APK & PWA) -->
+  <script src="jszip.min.js?v=1.4.0" defer></script>
 
   <!-- App Scripts -->
-  <script src="scanner.js?v=1.3.9"></script>
-  <script src="app.js?v=1.3.9"></script>
-  <script src="ota-updater.js?v=1.3.9"></script>
+  <script src="scanner.js?v=1.4.0"></script>
+  <script src="app.js?v=1.4.0"></script>
+  <script src="ota-updater.js?v=1.4.0"></script>
 
   <!-- Service Worker Registration with Auto-Update (Web PWA only; native APK uses OtaUpdater) -->
   <script>
@@ -633,7 +657,7 @@
       });
 
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=1.3.9', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=1.4.0', { updateViaCache: 'none' })
           .then((reg) => {
             console.log('[SW] Registered:', reg.scope);
             reg.update();

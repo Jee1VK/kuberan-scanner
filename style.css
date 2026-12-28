@@ -225,6 +225,7 @@ img, video {
 
 /* Interactive Operator Name Pill */
 #user-greeting.user-pill-btn {
+  position: relative;
   font-family: inherit;
   font-size: 0.74rem;
   color: var(--text);
@@ -241,6 +242,12 @@ img, video {
   text-overflow: ellipsis;
   cursor: pointer;
   transition: border-color var(--transition), background var(--transition);
+}
+
+#user-greeting.user-pill-btn::after {
+  content: '';
+  position: absolute;
+  inset: -6px -4px;
 }
 
 #user-greeting.user-pill-btn:hover {
@@ -1064,6 +1071,32 @@ img, video {
   transform: translateX(-50%) translateY(0);
 }
 
+.toast.has-action {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toast-undo-btn {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid var(--color-brand-accent);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  min-block-size: 32px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.toast-undo-btn:hover {
+  background: var(--color-brand-accent);
+  color: #1C1917;
+}
+
 .toast.error {
   background: var(--danger);
   border-color: var(--danger);
@@ -1295,6 +1328,10 @@ img, video {
 }
 
 .lightbox-title {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
   font-size: 0.95rem;
   font-weight: 700;
   font-family: var(--font-family-mono);
@@ -1880,6 +1917,7 @@ img, video {
 @media (orientation: landscape) and (max-height: 500px) {
   #camera-container {
     aspect-ratio: 16 / 9;
+    max-height: clamp(190px, 60dvh, 300px);
   }
 
   .photo-grid {

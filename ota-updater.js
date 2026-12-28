@@ -1,5 +1,5 @@
 /**
- * Kuberan Scanner — ota-updater.js (v1.3.8)
+ * Kuberan Scanner — ota-updater.js (v1.4.0)
  * Self-hosted Over-The-Air (OTA) Live Update controller for Capacitor native APKs.
  * Fetches ota-manifest.json over HTTPS, verifies SHA-256 natively, stages in background,
  * and applies seamlessly on user tap or next cold start with automatic crash rollback.
@@ -11,7 +11,7 @@
   'use strict';
 
   var MANIFEST_URL = 'https://jee1vk.github.io/kuberan-scanner/ota-manifest.json';
-  var BUNDLED_VERSION = '1.3.9';
+  var BUNDLED_VERSION = '1.4.0';
   var AUTO_CHECK_INTERVAL_MS = 30 * 60 * 1000;
   var LAST_CHECK_KEY = 'kuberan_scanner_ota_last_check_ts';
 
@@ -76,7 +76,6 @@
     }
 
     isChecking = true;
-    safeSetTs(now);
     try {
       var st = await plugin.getStatus();
       var currentVersion = (st && st.currentVersion) ? st.currentVersion : BUNDLED_VERSION;
@@ -85,6 +84,7 @@
       var resp = await fetch(MANIFEST_URL + '?t=' + now, { cache: 'no-store' });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       var manifest = await resp.json();
+      safeSetTs(now);
 
       if (!manifest || !manifest.version || !manifest.bundleUrl || !manifest.sha256) {
         throw new Error('Invalid OTA manifest');
@@ -129,21 +129,7 @@
     var plugin = getNativePlugin();
     if (!plugin) return;
 
-    // Immediately confirm healthy boot to disarm the 12s crash-rollback watchdog
-    try {
-      await plugin.notifyAppReady();
-    } catch (e) {}
-
-    // Update version badge in Settings modal if OTA is active
-    try {
-      var st = await plugin.getStatus();
-      var verEl = document.getElementById('app-version-display');
-      if (verEl && st && st.currentVersion) {
-        verEl.innerHTML = 'Kuberan Scanner <strong>v' + st.currentVersion + '</strong>' + (st.isOtaActive ? ' (OTA)' : ' (APK)');
-      }
-    } catch (e) {}
-
-    // Hook "Update App" button in Settings modal for instant manual OTA check
+    // Hook "Update App" button immediately (before async native bridge calls)
     var btnUpdate = document.getElementById('btn-force-update');
     if (btnUpdate) {
       btnUpdate.addEventListener('click', function (e) {
@@ -151,6 +137,24 @@
         checkForUpdate({ manual: true });
       }, true);
     }
+
+    // Immediately confirm healthy boot to disarm the 12s crash-rollback watchdog
+    try {
+      await plugin.notifyAppReady();
+    } catch (e) {}
+
+    // Update version badge in Settings modal safely without innerHTML
+    try {
+      var st = await plugin.getStatus();
+      var verEl = document.getElementById('app-version-display');
+      if (verEl && st && st.currentVersion) {
+        verEl.textContent = 'Kuberan Scanner ';
+        var strong = document.createElement('strong');
+        strong.textContent = 'v' + st.currentVersion;
+        verEl.appendChild(strong);
+        verEl.appendChild(document.createTextNode(st.isOtaActive ? ' (OTA)' : ' (APK)'));
+      }
+    } catch (e) {}
 
     // Silent background check 4 seconds after launch
     setTimeout(function () {

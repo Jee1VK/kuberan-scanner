@@ -3,15 +3,17 @@
  * Cache-first strategy for app shell, network-first for external resources
  */
 
-const CACHE_NAME = 'kuberan-scanner-v33';
+const CACHE_NAME = 'kuberan-scanner-v34';
 
 /** App shell files to pre-cache */
 const APP_SHELL = [
   './',
   './index.html',
   './style.css',
+  './jszip.min.js',
   './app.js',
   './scanner.js',
+  './ota-updater.js',
   './manifest.json',
   './icons/icon.svg',
   './icons/icon-192.png',
@@ -19,13 +21,11 @@ const APP_SHELL = [
 ];
 
 /** External resources to pre-cache */
-const EXTERNAL_RESOURCES = [
-  'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'
-];
+const EXTERNAL_RESOURCES = [];
 
 /* ── Install: Pre-cache app shell and dependencies (bypassing browser HTTP cache) ── */
 self.addEventListener('install', (event) => {
-  console.log('[SW] Installing v32…');
+  console.log('[SW] Installing v34…');
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(async (cache) => {
@@ -45,7 +45,7 @@ self.addEventListener('install', (event) => {
 
 /* ── Activate: Clean up old caches immediately ── */
 self.addEventListener('activate', (event) => {
-  console.log('[SW] Activating v32…');
+  console.log('[SW] Activating v34…');
   event.waitUntil(
     caches.keys()
       .then((keys) => {
