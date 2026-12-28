@@ -6,7 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { execSync } = require('child_process');
+const { execSync, execFileSync } = require('child_process');
 
 const ROOT_DIR = __dirname;
 const SRC_DIR = path.join(ROOT_DIR, 'src');
@@ -132,9 +132,21 @@ function buildDistAndOta() {
   const zipPath = path.join(ROOT_DIR, 'ota-bundle.zip');
   if (fs.existsSync(zipPath)) fs.unlinkSync(zipPath);
 
-  // Create ZIP with forward-slash paths compatible with Android ZipInputStream
-  const psCmd = `powershell -NoProfile -Command "Compress-Archive -Path '${distDir}\\*' -DestinationPath '${zipPath}' -Force"`;
-  execSync(psCmd, { stdio: 'inherit' });
+  // Create ZIP with POSIX forward-slash paths compatible with Android ZipInputStream & Linux/macOS tools
+  const psScript = [
+    'Add-Type -AssemblyName System.IO.Compression',
+    'Add-Type -AssemblyName System.IO.Compression.FileSystem',
+    `$dist = [System.IO.Path]::GetFullPath('${distDir.replace(/'/g, "''")}')`,
+    `$zipPath = [System.IO.Path]::GetFullPath('${zipPath.replace(/'/g, "''")}')`,
+    '$zip = [System.IO.Compression.ZipFile]::Open($zipPath, [System.IO.Compression.ZipArchiveMode]::Create)',
+    'try {',
+    '  Get-ChildItem -Path $dist -Recurse -File | ForEach-Object {',
+    "    $rel = $_.FullName.Substring($dist.Length + 1).Replace([char]92, [char]47)",
+    '    [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $_.FullName, $rel, [System.IO.Compression.CompressionLevel]::Optimal) | Out-Null',
+    '  }',
+    '} finally { $zip.Dispose() }'
+  ].join('\n');
+  execFileSync('powershell', ['-NoProfile', '-Command', psScript], { stdio: 'inherit' });
 
   const zipBuf = fs.readFileSync(zipPath);
   const sha256 = crypto.createHash('sha256').update(zipBuf).digest('hex');
