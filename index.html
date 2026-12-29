@@ -12,7 +12,7 @@
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="preload" href="icons/icon.svg" as="image" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=1.5.0">
+  <link rel="stylesheet" href="style.css?v=1.5.1">
   <title>Kuberan Scanner | Showroom &amp; Catalog Studio</title>
 </head>
 <body>
@@ -357,7 +357,13 @@
         </svg>
         <span>Save ZIP</span>
       </button>
-      <button type="button" id="btn-zip-share" class="btn btn-secondary btn-large" disabled>
+      <button type="button" id="btn-zip-whatsapp" class="btn btn-whatsapp btn-large" disabled title="Send ZIP directly to WhatsApp">
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+        </svg>
+        <span>WhatsApp</span>
+      </button>
+      <button type="button" id="btn-zip-share" class="btn btn-secondary btn-icon" disabled title="Share via other apps" aria-label="Share via other apps">
         <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="18" cy="5" r="3"/>
           <circle cx="6" cy="12" r="3"/>
@@ -365,7 +371,6 @@
           <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
           <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
         </svg>
-        <span>Share</span>
       </button>
       <button type="button" id="btn-clear" class="btn btn-danger btn-icon" disabled title="Clear all photos" aria-label="Clear all photos">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -518,7 +523,7 @@
           <button type="button" id="btn-save-settings" class="btn btn-primary">Save &amp; Close</button>
         </div>
         <div class="settings-version-row">
-          <span id="app-version-display">Kuberan Scanner <strong>v1.5.0</strong></span>
+          <span id="app-version-display">Kuberan Scanner <strong>v1.5.1</strong></span>
           <button type="button" id="btn-force-update" class="btn-version-update" title="Check for latest version">
             <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="23 4 23 10 17 10"/>
@@ -640,7 +645,8 @@
           <button type="button" id="btn-zip-browser-download" class="btn btn-primary" hidden>Download ZIP Again</button>
           <button type="button" id="btn-zip-choose-folder" class="btn btn-secondary" hidden>Save Copy to Another Folder…</button>
           <button type="button" id="btn-zip-open-downloads" class="btn btn-secondary" hidden>Open Downloads Folder</button>
-          <button type="button" id="btn-zip-saved-share" class="btn btn-secondary">Share / Save via WhatsApp or Files</button>
+          <button type="button" id="btn-zip-saved-whatsapp" class="btn btn-whatsapp">Send Directly to WhatsApp</button>
+          <button type="button" id="btn-zip-saved-share" class="btn btn-secondary">Share via Other Apps</button>
           <button type="button" id="btn-zip-view-exports" class="btn btn-secondary">View Saved Exports History</button>
           <button type="button" id="btn-zip-saved-done" class="btn btn-secondary">Done</button>
         </div>
@@ -698,12 +704,12 @@
   </div>
 
   <!-- Local Bundled Libraries (Offline-First for APK & PWA) -->
-  <script src="jszip.min.js?v=1.5.0" defer></script>
+  <script src="jszip.min.js?v=1.5.1" defer></script>
 
   <!-- App Scripts -->
-  <script src="scanner.js?v=1.5.0"></script>
-  <script src="app.js?v=1.5.0"></script>
-  <script src="ota-updater.js?v=1.5.0"></script>
+  <script src="scanner.js?v=1.5.1"></script>
+  <script src="app.js?v=1.5.1"></script>
+  <script src="ota-updater.js?v=1.5.1"></script>
 
   <!-- Service Worker Registration with Auto-Update (Web PWA only; native APK uses OtaUpdater) -->
   <script>
@@ -728,7 +734,7 @@
       });
 
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=1.5.0', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=1.5.1', { updateViaCache: 'none' })
           .then((reg) => {
             console.log('[SW] Registered:', reg.scope);
             reg.update();
