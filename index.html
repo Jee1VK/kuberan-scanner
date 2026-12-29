@@ -12,7 +12,7 @@
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="preload" href="icons/icon.svg" as="image" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=1.4.3">
+  <link rel="stylesheet" href="style.css?v=1.4.4">
   <title>Kuberan Scanner | Showroom &amp; Catalog Studio</title>
 </head>
 <body>
@@ -346,20 +346,29 @@
 
     <!-- ═══════════ ACTION BAR ═══════════ -->
     <footer id="action-bar" hidden>
-      <button type="button" id="btn-zip-share" class="btn btn-primary btn-large" disabled>
+      <button type="button" id="btn-save-zip" class="btn btn-primary btn-large" disabled>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/>
-          <polyline points="16 6 12 2 8 6"/>
-          <line x1="12" y1="2" x2="12" y2="15"/>
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
         </svg>
-        <span>Zip &amp; Share</span>
+        <span>Save ZIP</span>
       </button>
-      <button type="button" id="btn-clear" class="btn btn-danger" disabled>
+      <button type="button" id="btn-zip-share" class="btn btn-secondary btn-large" disabled>
+        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"/>
+          <circle cx="6" cy="12" r="3"/>
+          <circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+        <span>Share</span>
+      </button>
+      <button type="button" id="btn-clear" class="btn btn-danger btn-icon" disabled title="Clear all photos" aria-label="Clear all photos">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="3 6 5 6 21 6"/>
           <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
         </svg>
-        <span>Clear All</span>
       </button>
     </footer>
 
@@ -493,7 +502,7 @@
           <button type="button" id="btn-save-settings" class="btn btn-primary">Save &amp; Close</button>
         </div>
         <div class="settings-version-row">
-          <span id="app-version-display">Kuberan Scanner <strong>v1.4.3</strong></span>
+          <span id="app-version-display">Kuberan Scanner <strong>v1.4.4</strong></span>
           <button type="button" id="btn-force-update" class="btn-version-update" title="Check for latest version">
             <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="23 4 23 10 17 10"/>
@@ -595,6 +604,29 @@
       </div>
     </div>
 
+    <!-- ═══════════ ZIP SAVED CONFIRMATION MODAL ═══════════ -->
+    <div id="modal-zip-saved-overlay" class="modal-overlay" hidden>
+      <div id="modal-zip-saved" class="modal" role="dialog" aria-modal="true" aria-labelledby="zip-saved-title" aria-describedby="zip-saved-desc">
+        <h3 id="zip-saved-title">ZIP File Saved</h3>
+        <p class="text-muted" id="zip-saved-desc">Your catalog archive is saved on this device:</p>
+        <div class="zip-saved-box">
+          <div class="zip-saved-row">
+            <span class="zip-saved-key">File</span>
+            <code id="zip-saved-filename"></code>
+          </div>
+          <div class="zip-saved-row">
+            <span class="zip-saved-key">Folder</span>
+            <strong id="zip-saved-location">Internal Storage &gt; Download</strong>
+          </div>
+        </div>
+        <div class="zip-saved-actions">
+          <button type="button" id="btn-zip-choose-folder" class="btn btn-secondary" hidden>Choose Folder (Save As…)</button>
+          <button type="button" id="btn-zip-saved-share" class="btn btn-secondary">Share via WhatsApp / Drive</button>
+          <button type="button" id="btn-zip-saved-done" class="btn btn-primary">Done</button>
+        </div>
+      </div>
+    </div>
+
     <!-- ═══════════ INSTALL BANNER ═══════════ -->
     <div id="install-banner" class="install-banner" hidden>
       <div class="install-content">
@@ -627,12 +659,12 @@
   </div>
 
   <!-- Local Bundled Libraries (Offline-First for APK & PWA) -->
-  <script src="jszip.min.js?v=1.4.3" defer></script>
+  <script src="jszip.min.js?v=1.4.4" defer></script>
 
   <!-- App Scripts -->
-  <script src="scanner.js?v=1.4.3"></script>
-  <script src="app.js?v=1.4.3"></script>
-  <script src="ota-updater.js?v=1.4.3"></script>
+  <script src="scanner.js?v=1.4.4"></script>
+  <script src="app.js?v=1.4.4"></script>
+  <script src="ota-updater.js?v=1.4.4"></script>
 
   <!-- Service Worker Registration with Auto-Update (Web PWA only; native APK uses OtaUpdater) -->
   <script>
@@ -657,7 +689,7 @@
       });
 
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=1.4.3', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=1.4.4', { updateViaCache: 'none' })
           .then((reg) => {
             console.log('[SW] Registered:', reg.scope);
             reg.update();

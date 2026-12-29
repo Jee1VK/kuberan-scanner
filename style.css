@@ -758,7 +758,65 @@ img, video {
 }
 
 #action-bar .btn-primary {
-  flex: 1;
+  flex: 1.25;
+}
+
+#action-bar #btn-zip-share {
+  flex: 0.9;
+  border-color: var(--color-brand-accent);
+}
+
+#action-bar #btn-clear {
+  width: 48px;
+  height: 48px;
+}
+
+.zip-saved-box {
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zip-saved-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.zip-saved-key {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.zip-saved-row code {
+  font-family: var(--font-family-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-brand-primary);
+  word-break: break-all;
+}
+
+.zip-saved-row strong {
+  font-size: 0.86rem;
+  color: var(--text);
+}
+
+.zip-saved-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zip-saved-actions .btn {
+  width: 100%;
 }
 
 /* ══════════ BUTTONS ══════════ */
