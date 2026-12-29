@@ -1983,6 +1983,160 @@ img, video {
   }
 }
 
+/* ══════════ ON-SCREEN BARCODE CONFIRMATION FLASH ══════════ */
+.scan-confirm-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  z-index: 30;
+  background: rgba(27, 77, 62, 0.94);
+  color: #FFFFFF;
+  border: 2px solid #22C55E;
+  border-radius: var(--radius);
+  padding: 12px 20px;
+  font-family: var(--font-family-mono);
+  font-size: clamp(1.15rem, 5vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  max-width: 88%;
+  text-align: center;
+  word-break: break-all;
+  backdrop-filter: blur(8px);
+}
+
+.scan-confirm-badge.pop {
+  animation: confirmPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scan-confirm-label {
+  display: block;
+  font-family: var(--font-family-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #86EFAC;
+  margin-bottom: 2px;
+}
+
+@keyframes confirmPop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.82); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* ══════════ SAVED EXPORTS HISTORY MODAL ══════════ */
+.exports-subtitle {
+  margin-bottom: 12px;
+}
+
+.exports-empty {
+  text-align: center;
+  padding: 24px 16px;
+  border: 1px dashed var(--color-brand-accent);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.exports-empty p:first-child {
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.exports-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 52vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.export-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.export-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.export-card-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.export-card-name {
+  display: block;
+  font-family: var(--font-family-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-brand-primary);
+  word-break: break-all;
+}
+
+.export-card-sub {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.export-kind-badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: var(--primary-bg);
+  color: var(--color-brand-primary);
+  border: 1px solid rgba(107, 29, 47, 0.2);
+  flex-shrink: 0;
+}
+
+.export-kind-badge.kind-xlsx {
+  background: rgba(27, 77, 62, 0.12);
+  color: #1B4D3E;
+  border-color: rgba(27, 77, 62, 0.28);
+}
+
+.export-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.export-card-actions .btn {
+  min-block-size: 44px;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+}
+
+.export-card-actions .btn-export-share {
+  flex: 1.4;
+}
+
+.export-card-actions .btn-export-save {
+  flex: 1;
+}
+
+.export-card-actions .btn-export-delete {
+  width: 44px;
+  flex: 0 0 44px;
+  padding: 0;
+}
+
 /* ══════════ ACCESSIBILITY: REDUCED MOTION ══════════ */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
