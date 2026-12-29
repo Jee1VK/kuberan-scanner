@@ -2163,6 +2163,41 @@ img, video {
   border-color: #C5A059;
 }
 
+@media (max-width: 345px) {
+  #action-bar {
+    gap: 6px;
+    padding: 10px 8px;
+    padding-bottom: max(10px, calc(10px + var(--safe-bottom)));
+  }
+
+  #action-bar .btn-primary,
+  #action-bar #btn-zip-whatsapp {
+    font-size: 0.78rem;
+    padding: 10px 6px;
+    gap: 4px;
+  }
+
+  #action-bar #btn-zip-share,
+  #action-bar #btn-clear {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+  }
+
+  .export-card-actions {
+    flex-wrap: wrap;
+  }
+
+  .export-card-actions .btn-export-wa {
+    flex: 1 1 100%;
+  }
+
+  .export-card-actions .btn-export-share,
+  .export-card-actions .btn-export-save {
+    flex: 1;
+  }
+}
+
 /* ══════════ ACCESSIBILITY: REDUCED MOTION ══════════ */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
