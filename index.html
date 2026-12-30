@@ -9,10 +9,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="KScanner">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icons/icon.svg?v=1.5.2" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/icon-192.png?v=1.5.2">
-  <link rel="preload" href="icons/icon.svg?v=1.5.2" as="image" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=1.5.2">
+  <link rel="icon" href="icons/icon.svg?v=1.6.0" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png?v=1.6.0">
+  <link rel="preload" href="icons/icon.svg?v=1.6.0" as="image" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=1.6.0">
   <title>Kuberan Scanner | Showroom &amp; Catalog Studio</title>
 </head>
 <body>
@@ -110,6 +110,12 @@
         <span>Rapid Barcode</span>
       </button>
     </nav>
+
+    <!-- ═══════════ LOW-STORAGE WARNING BANNER ═══════════ -->
+    <div id="low-storage-banner" class="low-storage-banner" role="alert" hidden>
+      <span id="low-storage-text">Device storage is running low. Export your photos and tap Clear All.</span>
+      <button type="button" id="btn-dismiss-storage" class="low-storage-dismiss" aria-label="Dismiss storage warning">✕</button>
+    </div>
 
     <main id="main-content">
       <!-- ═══════════ STEP INDICATOR ═══════════ -->
@@ -486,6 +492,13 @@
             <span>Haptic Vibration</span>
             <input type="checkbox" id="setting-vibration" checked>
           </label>
+          <label class="setting-toggle-row" for="setting-voice-readback">
+            <div>
+              <span>Voice Read-Back (Last 4 Digits)</span>
+              <small style="display:block; color:var(--text-muted); font-size:0.75rem;">Speaks the last 4 digits after each scan</small>
+            </div>
+            <input type="checkbox" id="setting-voice-readback">
+          </label>
         </div>
 
         <div class="settings-group">
@@ -523,7 +536,7 @@
           <button type="button" id="btn-save-settings" class="btn btn-primary">Save &amp; Close</button>
         </div>
         <div class="settings-version-row">
-          <span id="app-version-display">Kuberan Scanner <strong>v1.5.2</strong></span>
+          <span id="app-version-display">Kuberan Scanner <strong>v1.6.0</strong></span>
           <button type="button" id="btn-force-update" class="btn-version-update" title="Check for latest version">
             <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="23 4 23 10 17 10"/>
@@ -703,13 +716,13 @@
 
   </div>
 
-  <!-- Local Bundled Libraries (Offline-First for APK & PWA) -->
-  <script src="jszip.min.js?v=1.5.2" defer></script>
+  <!-- Local Bundled Libraries (Offline-First, loaded eagerly for instant Export on slow networks) -->
+  <script src="jszip.min.js?v=1.6.0"></script>
 
   <!-- App Scripts -->
-  <script src="scanner.js?v=1.5.2"></script>
-  <script src="app.js?v=1.5.2"></script>
-  <script src="ota-updater.js?v=1.5.2"></script>
+  <script src="scanner.js?v=1.6.0"></script>
+  <script src="app.js?v=1.6.0"></script>
+  <script src="ota-updater.js?v=1.6.0"></script>
 
   <!-- Service Worker Registration with Auto-Update (Web PWA only; native APK uses OtaUpdater) -->
   <script>
@@ -734,7 +747,7 @@
       });
 
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=1.5.2', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=1.6.0', { updateViaCache: 'none' })
           .then((reg) => {
             console.log('[SW] Registered:', reg.scope);
             reg.update();

@@ -2198,6 +2198,36 @@ img, video {
   }
 }
 
+/* ══════════ LOW-STORAGE WARNING BANNER ══════════ */
+.low-storage-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(180, 83, 9, 0.12);
+  border-bottom: 1px solid rgba(180, 83, 9, 0.35);
+  color: #78350F;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.low-storage-dismiss {
+  background: transparent;
+  border: 1px solid rgba(180, 83, 9, 0.35);
+  color: #78350F;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
 /* ══════════ ACCESSIBILITY: REDUCED MOTION ══════════ */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
