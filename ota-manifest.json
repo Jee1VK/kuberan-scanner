@@ -1,9 +1,9 @@
 {
   "version": "1.5.2",
   "minNativeVersion": "1.3.8",
-  "buildTime": "2026-12-30T06:36:25.849Z",
+  "buildTime": "2026-12-30T06:55:26.937Z",
   "bundleUrl": "https://jee1vk.github.io/kuberan-scanner/ota-bundle.zip",
-  "sha256": "758d29fe6b0e86e8657bc57f9773c50817a2f71ec02af89f3bd52ce535a47db3",
-  "sizeBytes": 453653,
+  "sha256": "b9b9f56bc94aedd7d3d567b29f655dac47d52a46eb529b3c1929a97973150013",
+  "sizeBytes": 453851,
   "notes": "Kuberan Scanner v1.5.2 OTA live update"
 }
