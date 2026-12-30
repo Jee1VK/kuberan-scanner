@@ -372,6 +372,7 @@ img, video {
 /* ══════════ CAMERA SECTION ══════════ */
 #camera-section {
   flex-shrink: 0;
+  padding-bottom: calc(76px + var(--safe-bottom));
 }
 
 #camera-container {
@@ -565,11 +566,6 @@ img, video {
 .exports-list-full {
   max-height: none;
   overflow-y: visible;
-}
-
-/* ══════════ RECENT SHOTS STRIP (Inside Scan Tab) ══════════ */
-#camera-section {
-  padding-bottom: calc(76px + var(--safe-bottom));
 }
 
 .recent-strip {
@@ -1348,15 +1344,6 @@ img, video {
   color: var(--text);
 }
 
-.spinner {
-  width: 40px;
-  height: 40px;
-  border: 3px solid var(--border);
-  border-top-color: var(--color-brand-primary);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-}
-
 .spinner-small {
   width: 16px;
   height: 16px;
@@ -2133,8 +2120,9 @@ img, video {
 
 @media (orientation: landscape) and (max-height: 500px) {
   #camera-container {
-    aspect-ratio: 16 / 9;
-    max-height: clamp(190px, 60dvh, 300px);
+    aspect-ratio: 4 / 3;
+    max-width: 420px;
+    margin: 0 auto;
   }
 
   .photo-grid {
@@ -2189,20 +2177,6 @@ img, video {
 /* ══════════ SAVED EXPORTS HISTORY MODAL ══════════ */
 .exports-subtitle {
   margin-bottom: 12px;
-}
-
-.exports-empty {
-  text-align: center;
-  padding: 24px 16px;
-  border: 1px dashed var(--color-brand-accent);
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-}
-
-.exports-empty p:first-child {
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 4px;
 }
 
 .exports-list {
