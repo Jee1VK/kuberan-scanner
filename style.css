@@ -378,7 +378,6 @@ img, video {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  max-height: clamp(200px, 38dvh, 330px);
   background: #141210;
   overflow: hidden;
 }
@@ -554,7 +553,91 @@ img, video {
 #gallery-section {
   flex: 1;
   padding: 16px 14px;
-  padding-bottom: calc(96px + var(--safe-bottom));
+  padding-bottom: calc(148px + var(--safe-bottom));
+}
+
+#exports-section {
+  flex: 1;
+  padding: 16px 14px;
+  padding-bottom: calc(92px + var(--safe-bottom));
+}
+
+.exports-list-full {
+  max-height: none;
+  overflow-y: visible;
+}
+
+/* ══════════ RECENT SHOTS STRIP (Inside Scan Tab) ══════════ */
+#camera-section {
+  padding-bottom: calc(76px + var(--safe-bottom));
+}
+
+.recent-strip {
+  padding: 12px 14px 4px;
+}
+
+.recent-strip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.recent-strip-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.recent-strip-link {
+  background: none;
+  border: none;
+  color: var(--color-brand-primary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 4px 6px;
+  min-block-size: 32px;
+  cursor: pointer;
+}
+
+.recent-strip-items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.recent-thumb {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  box-shadow: var(--shadow-sm);
+}
+
+.recent-thumb img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.recent-thumb span {
+  padding: 4px 6px;
+  font-family: var(--font-family-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .section-header {
@@ -741,7 +824,7 @@ img, video {
 /* ══════════ ACTION BAR ══════════ */
 #action-bar {
   position: fixed;
-  bottom: 0;
+  bottom: calc(62px + var(--safe-bottom));
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
@@ -750,12 +833,79 @@ img, video {
   align-items: center;
   gap: 8px;
   padding: 10px 12px;
-  padding-bottom: max(10px, calc(10px + var(--safe-bottom)));
-  background: rgba(250, 250, 247, 0.94);
+  background: rgba(250, 250, 247, 0.96);
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--color-brand-accent);
   box-shadow: 0 -4px 20px rgba(28, 25, 23, 0.08);
   z-index: 90;
+}
+
+/* ══════════ BOTTOM TAB NAVIGATION ══════════ */
+.bottom-tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--surface);
+  border-top: 1.5px solid var(--border);
+  padding: 4px 8px;
+  padding-bottom: max(4px, var(--safe-bottom));
+  z-index: 120;
+  box-shadow: 0 -2px 12px rgba(28, 25, 23, 0.06);
+}
+
+.bottom-tab {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-block-size: 52px;
+  padding: 4px 6px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color var(--transition), background var(--transition);
+}
+
+.bottom-tab.active {
+  color: var(--color-brand-primary);
+  font-weight: 700;
+  background: rgba(107, 29, 47, 0.06);
+}
+
+.bottom-tab-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bottom-tab-badge {
+  position: absolute;
+  top: -6px;
+  right: -12px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-full);
+  background: var(--color-brand-primary);
+  color: #FFFFFF;
+  font-size: 0.64rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--surface);
 }
 
 #action-bar .btn-primary,
@@ -1066,7 +1216,7 @@ img, video {
 /* ══════════ INSTALL BANNER ══════════ */
 .install-banner {
   position: fixed;
-  bottom: calc(80px + var(--safe-bottom));
+  bottom: calc(132px + var(--safe-bottom));
   left: 50%;
   transform: translateX(-50%);
   width: calc(100% - 24px);
@@ -1114,7 +1264,7 @@ img, video {
 /* ══════════ TOAST ══════════ */
 .toast {
   position: fixed;
-  bottom: calc(84px + var(--safe-bottom));
+  bottom: calc(134px + var(--safe-bottom));
   left: 50%;
   transform: translateX(-50%) translateY(20px);
   background: #1C1917;
@@ -1813,7 +1963,7 @@ img, video {
 .bo-list-section {
   flex: 1;
   padding: 16px 14px;
-  padding-bottom: calc(108px + var(--safe-bottom));
+  padding-bottom: calc(148px + var(--safe-bottom));
 }
 
 .bo-list-header {
@@ -1936,7 +2086,7 @@ img, video {
 
 .bo-action-bar {
   position: fixed;
-  bottom: 0;
+  bottom: calc(62px + var(--safe-bottom));
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
@@ -1944,8 +2094,7 @@ img, video {
   display: flex;
   gap: 8px;
   padding: 10px 14px;
-  padding-bottom: max(10px, calc(10px + var(--safe-bottom)));
-  background: rgba(250, 250, 247, 0.95);
+  background: rgba(250, 250, 247, 0.96);
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--color-brand-accent);
   box-shadow: 0 -4px 20px rgba(28, 25, 23, 0.08);

@@ -9,10 +9,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="KScanner">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icons/icon.svg?v=1.6.0" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/icon-192.png?v=1.6.0">
-  <link rel="preload" href="icons/icon.svg?v=1.6.0" as="image" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=1.6.0">
+  <link rel="icon" href="icons/icon.svg?v=1.7.0" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png?v=1.7.0">
+  <link rel="preload" href="icons/icon.svg?v=1.7.0" as="image" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=1.7.0">
   <title>Kuberan Scanner | Showroom &amp; Catalog Studio</title>
 </head>
 <body>
@@ -222,10 +222,19 @@
             <span>Auto-detecting barcode… or tap Type Barcode above</span>
           </div>
         </div>
+
+        <!-- Compact Last Captured Strip (visible in Scan tab) -->
+        <div id="recent-strip" class="recent-strip" hidden>
+          <div class="recent-strip-header">
+            <span class="recent-strip-title">Recent Shots</span>
+            <button type="button" id="btn-recent-view-all" class="recent-strip-link">View Gallery →</button>
+          </div>
+          <div id="recent-strip-items" class="recent-strip-items"></div>
+        </div>
       </section>
 
-      <!-- ═══════════ GALLERY SECTION ═══════════ -->
-      <section id="gallery-section" aria-labelledby="gallery-heading">
+      <!-- ═══════════ GALLERY SECTION (Dedicated Tab) ═══════════ -->
+      <section id="gallery-section" aria-labelledby="gallery-heading" hidden>
         <div class="section-header">
           <h2 id="gallery-heading">Captured Catalog <span id="gallery-count"></span></h2>
           <span class="section-hint">Tap any card to inspect or edit</span>
@@ -256,6 +265,25 @@
 
         <!-- Photo grid -->
         <div id="photo-gallery" class="photo-grid"></div>
+      </section>
+
+      <!-- ═══════════ EXPORTS SECTION (Dedicated Tab) ═══════════ -->
+      <section id="exports-section" aria-labelledby="exports-tab-heading" hidden>
+        <div class="section-header">
+          <h2 id="exports-tab-heading">Saved Exports</h2>
+          <span class="section-hint">Last 10 files kept in app</span>
+        </div>
+        <p class="text-muted exports-subtitle">Tap WhatsApp, Share, or Save on any recent ZIP, Excel (.xlsx), CSV, or TXT export:</p>
+        <div id="exports-tab-empty" class="empty-state" hidden>
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <p>No saved exports yet</p>
+          <p class="text-muted">Export a ZIP from Gallery or Excel/CSV from Rapid Barcode and it will appear here automatically.</p>
+        </div>
+        <div id="exports-tab-list" class="exports-list exports-list-full"></div>
       </section>
 
       <!-- ═══════════ BARCODE-ONLY RAPID SCANNER SEGMENT ═══════════ -->
@@ -385,6 +413,37 @@
         </svg>
       </button>
     </footer>
+
+    <!-- ═══════════ BOTTOM TAB NAVIGATION (Scan | Gallery | Exports) ═══════════ -->
+    <nav id="bottom-tab-bar" class="bottom-tab-bar" aria-label="Main Navigation">
+      <button type="button" id="nav-tab-scan" class="bottom-tab active" aria-current="page">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
+          <circle cx="12" cy="13" r="4"/>
+        </svg>
+        <span>Scan</span>
+      </button>
+      <button type="button" id="nav-tab-gallery" class="bottom-tab">
+        <span class="bottom-tab-icon-wrap">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+          <span id="nav-gallery-badge" class="bottom-tab-badge" hidden>0</span>
+        </span>
+        <span>Gallery</span>
+      </button>
+      <button type="button" id="nav-tab-exports" class="bottom-tab">
+        <span class="bottom-tab-icon-wrap">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+          </svg>
+          <span id="nav-exports-badge" class="bottom-tab-badge" hidden>0</span>
+        </span>
+        <span>Exports</span>
+      </button>
+    </nav>
 
     <!-- ═══════════ PHOTO LIGHTBOX / INSPECTOR ═══════════ -->
     <div id="photo-lightbox" class="lightbox-overlay" hidden>
@@ -536,7 +595,7 @@
           <button type="button" id="btn-save-settings" class="btn btn-primary">Save &amp; Close</button>
         </div>
         <div class="settings-version-row">
-          <span id="app-version-display">Kuberan Scanner <strong>v1.6.0</strong></span>
+          <span id="app-version-display">Kuberan Scanner <strong>v1.7.0</strong></span>
           <button type="button" id="btn-force-update" class="btn-version-update" title="Check for latest version">
             <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="23 4 23 10 17 10"/>
@@ -717,12 +776,12 @@
   </div>
 
   <!-- Local Bundled Libraries (Offline-First, loaded eagerly for instant Export on slow networks) -->
-  <script src="jszip.min.js?v=1.6.0"></script>
+  <script src="jszip.min.js?v=1.7.0"></script>
 
   <!-- App Scripts -->
-  <script src="scanner.js?v=1.6.0"></script>
-  <script src="app.js?v=1.6.0"></script>
-  <script src="ota-updater.js?v=1.6.0"></script>
+  <script src="scanner.js?v=1.7.0"></script>
+  <script src="app.js?v=1.7.0"></script>
+  <script src="ota-updater.js?v=1.7.0"></script>
 
   <!-- Service Worker Registration with Auto-Update (Web PWA only; native APK uses OtaUpdater) -->
   <script>
@@ -747,7 +806,7 @@
       });
 
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=1.6.0', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=1.7.0', { updateViaCache: 'none' })
           .then((reg) => {
             console.log('[SW] Registered:', reg.scope);
             reg.update();
