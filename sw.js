@@ -3,7 +3,7 @@
  * Cache-first strategy for app shell, network-first for external resources
  */
 
-const CACHE_NAME = 'kuberan-scanner-v54';
+const CACHE_NAME = 'kuberan-scanner-v55';
 
 /** App shell files to pre-cache */
 const APP_SHELL = [
@@ -22,7 +22,7 @@ const APP_SHELL = [
 
 /* ── Install: Pre-cache app shell and dependencies (bypassing browser HTTP cache) ── */
 self.addEventListener('install', (event) => {
-  console.log('[SW] Installing v54…');
+  console.log('[SW] Installing v55…');
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(async (cache) => {
@@ -42,7 +42,7 @@ self.addEventListener('install', (event) => {
 
 /* ── Activate: Clean up old caches immediately ── */
 self.addEventListener('activate', (event) => {
-  console.log('[SW] Activating v54…');
+  console.log('[SW] Activating v55…');
   event.waitUntil(
     caches.keys()
       .then((keys) => {
