@@ -9,10 +9,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="KScanner">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icons/icon.svg?v=1.7.2" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/icon-192.png?v=1.7.2">
-  <link rel="preload" href="icons/icon.svg?v=1.7.2" as="image" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=1.7.2">
+  <link rel="icon" href="icons/icon.svg?v=1.8.0" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png?v=1.8.0">
+  <link rel="preload" href="icons/icon.svg?v=1.8.0" as="image" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=1.8.0">
   <title>Kuberan Scanner | Showroom &amp; Catalog Studio</title>
 </head>
 <body>
@@ -589,7 +589,7 @@
           <button type="button" id="btn-save-settings" class="btn btn-primary">Save &amp; Close</button>
         </div>
         <div class="settings-version-row">
-          <span id="app-version-display">Kuberan Scanner <strong>v1.7.2</strong></span>
+          <span id="app-version-display">Kuberan Scanner <strong>v1.8.0</strong></span>
           <button type="button" id="btn-force-update" class="btn-version-update" title="Check for latest version">
             <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="23 4 23 10 17 10"/>
@@ -751,12 +751,12 @@
   </div>
 
   <!-- Local Bundled Libraries (Offline-First, loaded eagerly for instant Export on slow networks) -->
-  <script src="jszip.min.js?v=1.7.2"></script>
+  <script src="jszip.min.js?v=1.8.0"></script>
 
   <!-- App Scripts -->
-  <script src="scanner.js?v=1.7.2"></script>
-  <script src="app.js?v=1.7.2"></script>
-  <script src="ota-updater.js?v=1.7.2"></script>
+  <script src="scanner.js?v=1.8.0"></script>
+  <script src="app.js?v=1.8.0"></script>
+  <script src="ota-updater.js?v=1.8.0"></script>
 
   <!-- Service Worker Registration with Auto-Update (Web PWA only; native APK uses OtaUpdater) -->
   <script>
@@ -781,7 +781,7 @@
       });
 
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=1.7.2', { updateViaCache: 'none' })
+        navigator.serviceWorker.register('./sw.js?v=1.8.0', { updateViaCache: 'none' })
           .then((reg) => {
             console.log('[SW] Registered:', reg.scope);
             reg.update();

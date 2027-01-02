@@ -128,6 +128,8 @@ function buildDistAndOta() {
   }
   const iconsSrc = path.join(ROOT_DIR, 'icons');
   if (fs.existsSync(iconsSrc)) copyDirRecursive(iconsSrc, path.join(distDir, 'icons'));
+  const audioSrc = path.join(ROOT_DIR, 'audio');
+  if (fs.existsSync(audioSrc)) copyDirRecursive(audioSrc, path.join(distDir, 'audio'));
 
   const zipPath = path.join(ROOT_DIR, 'ota-bundle.zip');
   if (fs.existsSync(zipPath)) fs.unlinkSync(zipPath);

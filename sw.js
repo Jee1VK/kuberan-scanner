@@ -3,7 +3,7 @@
  * Cache-first strategy for app shell, network-first for external resources
  */
 
-const CACHE_NAME = 'kuberan-scanner-v55';
+const CACHE_NAME = 'kuberan-scanner-v56';
 
 /** App shell files to pre-cache */
 const APP_SHELL = [
@@ -17,12 +17,22 @@ const APP_SHELL = [
   './manifest.json',
   './icons/icon.svg',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './audio/digits/0.mp3',
+  './audio/digits/1.mp3',
+  './audio/digits/2.mp3',
+  './audio/digits/3.mp3',
+  './audio/digits/4.mp3',
+  './audio/digits/5.mp3',
+  './audio/digits/6.mp3',
+  './audio/digits/7.mp3',
+  './audio/digits/8.mp3',
+  './audio/digits/9.mp3'
 ];
 
 /* ── Install: Pre-cache app shell and dependencies (bypassing browser HTTP cache) ── */
 self.addEventListener('install', (event) => {
-  console.log('[SW] Installing v55…');
+  console.log('[SW] Installing v56…');
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(async (cache) => {
@@ -42,7 +52,7 @@ self.addEventListener('install', (event) => {
 
 /* ── Activate: Clean up old caches immediately ── */
 self.addEventListener('activate', (event) => {
-  console.log('[SW] Activating v55…');
+  console.log('[SW] Activating v56…');
   event.waitUntil(
     caches.keys()
       .then((keys) => {
