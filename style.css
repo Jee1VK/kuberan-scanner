@@ -270,8 +270,8 @@ img, video {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 6px 10px;
-  min-block-size: 38px;
+  padding: 6px 8px;
+  min-block-size: 44px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   background: transparent;
@@ -594,8 +594,8 @@ img, video {
   font-family: inherit;
   font-size: 0.82rem;
   font-weight: 700;
-  padding: 4px 6px;
-  min-block-size: 32px;
+  padding: 6px 8px;
+  min-block-size: 44px;
   cursor: pointer;
 }
 
@@ -1297,10 +1297,10 @@ img, video {
   border: 1px solid var(--color-brand-accent);
   color: #FFFFFF;
   font-family: inherit;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  padding: 4px 10px;
-  min-block-size: 32px;
+  padding: 6px 12px;
+  min-block-size: 44px;
   border-radius: var(--radius-full);
   cursor: pointer;
   white-space: nowrap;
@@ -1535,7 +1535,8 @@ img, video {
 .lightbox-title {
   background: none;
   border: none;
-  padding: 0;
+  border-bottom: 1px dashed rgba(197, 160, 89, 0.65);
+  padding: 2px 0;
   text-align: left;
   font-size: 0.95rem;
   font-weight: 700;
@@ -1635,7 +1636,18 @@ img, video {
 }
 
 .quality-option input[type="radio"] {
-  display: none;
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.quality-option input[type="radio"]:focus-visible + .quality-card {
+  outline: 2px solid var(--color-brand-accent);
+  outline-offset: 2px;
 }
 
 .quality-card {
@@ -2183,9 +2195,6 @@ img, video {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  max-height: 52vh;
-  overflow-y: auto;
-  overscroll-behavior: contain;
 }
 
 .export-card {
@@ -2341,14 +2350,16 @@ img, video {
   border: 1px solid rgba(180, 83, 9, 0.35);
   color: #78350F;
   border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  min-width: 32px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
+  flex-shrink: 0;
 }
 
 /* On Web PWA: hide WhatsApp & Share buttons cleanly (native APK-only features) */
@@ -2357,7 +2368,12 @@ body.is-web-pwa #btn-zip-share,
 body.is-web-pwa #btn-zip-saved-whatsapp,
 body.is-web-pwa #btn-zip-saved-share,
 body.is-web-pwa .btn-export-wa,
-body.is-web-pwa .btn-export-share {
+body.is-web-pwa .btn-export-share,
+body.is-web-pwa .exports-subtitle-apk {
+  display: none !important;
+}
+
+body.is-native-apk .exports-subtitle-pwa {
   display: none !important;
 }
 

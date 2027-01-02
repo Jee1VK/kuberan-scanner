@@ -1,5 +1,5 @@
 /**
- * Kuberan Scanner — ota-updater.js (v1.8.3)
+ * Kuberan Scanner — ota-updater.js (v1.8.4)
  * Self-hosted Over-The-Air (OTA) Live Update controller for Capacitor native APKs.
  * Fetches ota-manifest.json over HTTPS, verifies SHA-256 natively, stages in background,
  * and applies seamlessly on user tap or next cold start with automatic crash rollback.
@@ -11,7 +11,7 @@
   'use strict';
 
   var MANIFEST_URL = 'https://jee1vk.github.io/kuberan-scanner/ota-manifest.json';
-  var BUNDLED_VERSION = '1.8.3';
+  var BUNDLED_VERSION = '1.8.4';
   var AUTO_CHECK_INTERVAL_MS = 30 * 60 * 1000;
   var LAST_CHECK_KEY = 'kuberan_scanner_ota_last_check_ts';
 
@@ -76,6 +76,8 @@
     }
 
     isChecking = true;
+    var btnForce = document.getElementById('btn-force-update');
+    if (manual && btnForce) btnForce.disabled = true;
     try {
       var st = await plugin.getStatus();
       var currentVersion = (st && st.currentVersion) ? st.currentVersion : BUNDLED_VERSION;
@@ -122,6 +124,7 @@
       return { status: 'error', error: err && err.message ? err.message : String(err) };
     } finally {
       isChecking = false;
+      if (btnForce) btnForce.disabled = false;
     }
   }
 

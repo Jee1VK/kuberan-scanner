@@ -3,7 +3,7 @@
  * Cache-first strategy for app shell, network-first for external resources
  */
 
-const CACHE_NAME = 'kuberan-scanner-v59';
+const CACHE_NAME = 'kuberan-scanner-v60';
 
 /** App shell files to pre-cache */
 const APP_SHELL = [
@@ -30,21 +30,23 @@ const APP_SHELL = [
   './audio/digits/9.mp3'
 ];
 
-/* ── Install: Pre-cache app shell and dependencies (bypassing browser HTTP cache) ── */
+/* ── Install: Pre-cache app shell individually so one flaky file never wipes the offline cache ── */
 self.addEventListener('install', (event) => {
-  console.log('[SW] Installing v59…');
+  console.log('[SW] Installing v60…');
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(async (cache) => {
         console.log('[SW] Pre-caching app shell with fresh reload');
-        try {
-          const reloadRequests = APP_SHELL.map(
-            (url) => new Request(url, { cache: 'reload' })
-          );
-          await cache.addAll(reloadRequests);
-        } catch (err) {
-          console.warn('[SW] Partial pre-cache failure (offline or missing file):', err);
-        }
+        await Promise.allSettled(
+          APP_SHELL.map(async (url) => {
+            try {
+              const resp = await fetch(new Request(url, { cache: 'reload' }));
+              if (resp && resp.ok) await cache.put(url, resp);
+            } catch (err) {
+              console.warn('[SW] Skipped pre-cache for:', url, err);
+            }
+          })
+        );
       })
       .then(() => self.skipWaiting())
   );
@@ -52,7 +54,7 @@ self.addEventListener('install', (event) => {
 
 /* ── Activate: Clean up old caches immediately ── */
 self.addEventListener('activate', (event) => {
-  console.log('[SW] Activating v59…');
+  console.log('[SW] Activating v60…');
   event.waitUntil(
     caches.keys()
       .then((keys) => {
