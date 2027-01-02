@@ -2351,6 +2351,16 @@ img, video {
   font-size: 0.85rem;
 }
 
+/* On Web PWA: hide WhatsApp & Share buttons cleanly (native APK-only features) */
+body.is-web-pwa #btn-zip-whatsapp,
+body.is-web-pwa #btn-zip-share,
+body.is-web-pwa #btn-zip-saved-whatsapp,
+body.is-web-pwa #btn-zip-saved-share,
+body.is-web-pwa .btn-export-wa,
+body.is-web-pwa .btn-export-share {
+  display: none !important;
+}
+
 /* ══════════ ACCESSIBILITY: REDUCED MOTION ══════════ */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
